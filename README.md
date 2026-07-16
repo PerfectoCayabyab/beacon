@@ -2,7 +2,12 @@
 
 A full-stack SaaS that watches your URLs on a schedule, records status and response times, tracks incidents automatically, and gives you a shareable public **status page**. Built with **Next.js 16 (App Router)**, **Supabase** (Postgres + Auth + RLS), and **Vercel Cron**.
 
-![Beacon landing](.github/screenshots/landing.png)
+**Live:** [beacon-ten-murex.vercel.app](https://beacon-ten-murex.vercel.app/)
+
+<p align="center">
+  <img src=".github/screenshots/monitor.png" width="49%" alt="Monitor detail with response-time chart" />
+  <img src=".github/screenshots/status.png" width="49%" alt="Public status page showing a down system" />
+</p>
 
 Built by [Perfecto II Cayabyab](https://perfectocayabyab.com/) as a second SaaS alongside [Storefront Copilot](https://github.com/PerfectoCayabyab/storefront-copilot) — deliberately a different domain (DevOps monitoring) that adds the pieces an AI e-commerce app doesn't show: **scheduled background jobs** and **public, unauthenticated pages** on a multi-tenant database.
 
