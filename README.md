@@ -43,8 +43,11 @@ npx tsx scripts/test-monitor.ts   # run the pure-logic tests (19 assertions)
    - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` — used **only** by the cron to check across tenants
    - `CRON_SECRET` — any random string
-3. **Deploy to Vercel** and add the same env vars. `vercel.json` registers the cron (`*/5 * * * *`); Vercel injects `Authorization: Bearer $CRON_SECRET` automatically.
-4. Sign up, add a monitor, hit **Check now**, and share your `/status/{slug}` page.
+3. **Deploy to Vercel** and add the same env vars.
+4. **Schedule the checks.** Vercel's Hobby (free) plan only allows a cron to run **once per day**, so:
+   - `vercel.json` registers a daily fallback check (`0 9 * * *`) — Vercel injects `Authorization: Bearer $CRON_SECRET` automatically.
+   - For real ~5-minute monitoring on the free tier, a **GitHub Actions** workflow ([`.github/workflows/monitor.yml`](.github/workflows/monitor.yml)) pings the endpoint every 5 minutes. Add two repo secrets: `BEACON_CRON_URL` (`https://<your-app>.vercel.app/api/cron/check`) and `CRON_SECRET` (same value as in Vercel). On Vercel Pro, just bump the `vercel.json` schedule instead.
+5. Sign up, add a monitor, hit **Check now**, and share your `/status/{slug}` page.
 
 ## License
 

@@ -1,0 +1,31 @@
+name: Uptime checks
+
+# Vercel's Hobby plan limits cron to once per day, which is useless for uptime
+# monitoring. GitHub Actions runs the checks every ~5 minutes instead (free on
+# public repos) by pinging the deployed cron endpoint with the shared secret.
+# The Vercel cron in vercel.json stays as a daily fallback.
+#
+# Setup: add two repository secrets (Settings → Secrets and variables → Actions)
+#   BEACON_CRON_URL = https://<your-app>.vercel.app/api/cron/check
+#   CRON_SECRET     = the same value set in the Vercel project env
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Beacon checks
+        run: |
+          if [ -z "${{ secrets.BEACON_CRON_URL }}" ]; then
+            echo "BEACON_CRON_URL secret not set — skipping."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.BEACON_CRON_URL }}")
+          echo "Beacon responded: $code"
+          test "$code" = "200"
